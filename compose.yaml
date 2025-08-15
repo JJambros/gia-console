@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: gia-postgres
+    environment:
+      - 'POSTGRES_DB=gia_dev'
+      - 'POSTGRES_PASSWORD=${DB_PASSWORD}'
+      - 'POSTGRES_USER=${DB_USER}'
+    ports:
+      - '5433:5432'
+    volumes:
+      - 'gia_postgres_data:/var/lib/postgresql/data'
+
+volumes:
+  gia_postgres_data:
